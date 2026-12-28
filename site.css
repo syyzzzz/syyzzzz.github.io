@@ -558,3 +558,147 @@ input[type="file"] {
     padding: 14px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.intro,
+.feature,
+.with {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+.intro {
+  margin: 5vw 0;
+}
+.intro h1 {
+  font-size: clamp(44px, 7.7vw, 125px);
+  margin: 0;
+  line-height: 0.89;
+  letter-spacing: -0.078em;
+}
+.intro span {
+  color: #ef522d;
+}
+.intro p,
+.with p {
+  font-size: clamp(19px, 1.9vw, 30px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.feature {
+  background: #191b16;
+  color: white;
+  gap: 0;
+}
+.feature video {
+  display: block;
+  max-height: none;
+  margin: 0;
+  aspect-ratio: 16/9;
+}
+.feature > div {
+  padding: 3vw;
+}
+.feature p {
+  color: #ddd;
+}
+.feature small {
+  color: #d4fc49;
+}
+.feature h2,
+.with h2 {
+  font-size: clamp(32px, 4vw, 70px);
+  line-height: 1;
+  margin: 18px 0 0;
+  letter-spacing: -0.07em;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+  margin: 22px 0 6vw;
+}
+.gallery img,
+.gallery svg,
+.typeart {
+  display: block;
+  width: 100%;
+  aspect-ratio: 360/185;
+  object-fit: cover;
+}
+.gallery svg {
+  background: #d3fa46;
+}
+.typeart {
+  background: #ff633a;
+  color: #171713;
+  font: bold 7.2vw/0.78 Arial;
+  letter-spacing: -0.09em;
+  padding: 1.3vw 2vw;
+  overflow: hidden;
+}
+.typeart span {
+  float: right;
+}
+.gallery h3 {
+  font-size: clamp(22px, 2.1vw, 34px);
+  letter-spacing: -0.055em;
+  margin: 15px 0 4px;
+}
+#projects,
+.with {
+  margin-top: 5vw;
+  padding-top: 24px;
+  border-top: 1px solid;
+}
+.with a,
+#session a {
+  text-decoration: underline;
+}
+#session {
+  padding: 15px;
+  background: #d3fa46;
+  line-height: 2;
+}
+@media (max-width: 780px) {
+  .intro,
+  .feature,
+  .with,
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .intro {
+    margin: 32px 0;
+  }
+  .intro h1 {
+    font-size: 12vw;
+  }
+  .feature > div {
+    padding: 22px;
+  }
+  .typeart {
+    font-size: 23vw;
+    padding: 4vw;
+  }
+  .gallery {
+    gap: 30px;
+  }
+  header {
+    height: auto;
+    padding: 16px 0;
+  }
+  header nav {
+    gap: 12px;
+  }
+}
+.feature button.primary {
+  background: #d3fa46;
+  color: #171713;
+  padding: 13px 20px;
+}
+.feature button.primary:hover {
+  background: white;
+}

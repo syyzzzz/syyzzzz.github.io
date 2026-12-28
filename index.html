@@ -1,68 +1,403 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,"><title>Syzzling Studio — Performance toolbox</title><meta name="description" content="Compare takes, shape tone, check frames and direct a performance. Browser tools for voices and video.">
-<link rel="stylesheet" href="site.css">
-<header><a class="logo" href="#mirror">syzzling<span>✳</span> studio</a><nav><a href="#research">Research</a><a href="https://www.youtube.com/channel/UCEUDosKMsRLTXAOWBUviyGg">YouTube ↗</a><a href="https://github.com/syyzzzz">GitHub ↗</a></nav></header>
-<main><div class="workbench">
-<aside><small>TOOLBOX</small><nav id="switch">
-<a href="#mirror">Take Mirror</a><a href="#lab">Expression Lab</a><a href="#critic">Frame Critic</a><a href="#agent">Performance Agent</a><a href="#direct">Vocal Director</a><a href="#stage">Stage Director</a><a href="#score">Score &amp; Timing</a></nav>
-<figure><canvas id="portrait" aria-label="Singing head"></canvas><button id="motion">Ⅱ Pause</button></figure>
-</aside>
-<div id="panels">
-<section id="mirror"><h1>Take Mirror</h1><p>Two takes. One clock. Switch voices without losing your place.</p>
-<div class="strip"><small id="sample">TEST SIGNALS · 8 SEC</small><button id="example">Reset</button></div>
-<div id="waves"></div>
-<div class="line transport"><button class="primary" id="listen">▶ Play A</button><button id="flip">Switch to B</button><label><input type="checkbox" id="align"> Align starts</label><output id="counter"></output></div>
-<div id="metrics"></div><p id="hint">Click a waveform to seek. Test signals are filtered noise.</p>
-<div class="line"><button id="tolab">Shape selected take →</button><button id="compare">Export comparison ↓</button></div></section>
-<section id="lab" hidden><h1>Expression Lab</h1><p>Shape tone and dynamics. Compare with the original.</p>
-<label class="file">Choose audio <input type="file" accept="audio/*" id="toneFile"></label>
-<div class="strip"><small id="toneName"></small><button id="flat">Reset</button></div>
-<canvas id="toneWave" width="1500" height="275"></canvas>
-<div class="line"><button id="audition" class="primary">▶ Preview</button><button id="bypass" aria-pressed="false">Bypass</button><button id="bounce">Save WAV ↓</button></div>
-<div id="knobs"></div><small id="mixStatus"></small></section>
-<section id="critic" hidden><h1>Frame Critic</h1><p>Find exposure jumps and large changes between frames.</p>
-<label class="file">Choose video or still <input type="file" accept="image/*,video/*" id="visual"></label>
-<video id="movie" controls playsinline hidden></video>
-<div class="strip"><small id="frameInfo"></small><button id="contact">Contact sheet ↓</button></div>
-<div id="frames"></div><p id="review"></p><small>12 evenly spaced samples per video · relative light levels</small></section>
-<section id="agent" hidden><h1>Performance Agent</h1><p>Turn a brief into a rehearsal sheet, stage cues and subtitles.</p>
-<label>Brief<textarea id="direction" rows="3">Start softly, build to a bright peak and end with a close-up.</textarea></label>
-<div class="line"><label>Seconds <input id="length" type="number" value="30" min="4" max="7200"></label><select aria-label="Timing source" id="timing"><option value="">Fixed timing</option><option value="0">Use gaps in take A</option><option value="1">Use gaps in take B</option></select><button id="build" class="primary">Build plan →</button></div>
-<p id="reason"></p><div id="runlist"></div><div class="line"><button id="toVoice">Rehearse →</button><button id="toStage">Stage →</button><button id="package">Download ZIP ↓</button></div>
-<details><summary>Local rules</summary>Looks for English words such as soft, bold, airy, build, fade, early, late and wide. Uses quiet spots near phrase boundaries when a take is selected. No model call.</details></section>
-<section id="direct" hidden><h1>Vocal Director</h1><p>Rehearse delivery, energy and breaths.</p><div class="desk">
-<div id="take">
-<div class="line"><small id="source">EXAMPLE</small><button id="reset">Reset</button></div>
-<div id="current" aria-live="polite"></div>
-<div id="bars" aria-label="Phrase energy"></div>
-<input type="range" id="seek" min="0" max="30" value="0" step="0.01" aria-label="Rehearsal time">
-<div class="line"><button id="play">▶ Rehearse</button><output id="time">0.0 / 30s</output></div>
-<label id="attach">+ Add local audio<input id="audio" type="file" accept="audio/*"></label><audio id="sound"></audio>
-<small id="audioStatus">Silent until you add audio.</small>
-</div>
-<div id="chat">
-<div class="line"><b>From a brief</b><small>OPTIONAL</small></div>
-<label>Direction<textarea id="brief" maxlength="800" rows="3">Start intimate, brighten halfway through, then soften the last phrase.</textarea></label>
-<label>Duration in seconds <input type="number" min="2" max="7200" step="any" id="seconds" value="30"></label>
-<div class="line"><button id="copy">1 &nbsp; Copy prompt</button><a href="https://grok.com/" target="_blank" rel="noopener noreferrer">2 &nbsp; Open Grok ↗</a></div>
-<details id="manual"><summary>Review the prompt</summary><textarea id="prompt" rows="5" readonly aria-label="Prompt to copy"></textarea></details>
-<p>Paste the prompt in chat. Bring the JSON reply back here.</p>
-<label>Grok reply<textarea id="reply" rows="3" placeholder="Paste the JSON here"></textarea></label>
-<button id="apply">3 &nbsp; Load direction</button>
-<label class="import">or import JSON <input type="file" id="import" accept=".json,application/json"></label>
-</div></div>
-<div id="status" role="status"></div>
-<div class="line"><h3>Phrase sheet</h3><div class="line"><button id="json">Save JSON ↓</button><button id="srt">Save subtitles ↓</button></div></div>
-<p>Energy 1–5 · Rehearsal notes only.</p>
-<div id="sheet"></div>
-</section>
-<section id="stage" hidden><h1>Stage Director</h1><iframe title="Stage Director" data-url="/syzzling-studio/cues.html?embed=1"></iframe></section>
-<section id="score" hidden><h1>Score &amp; Timing</h1><iframe title="Score and timing" data-url="/syzzling-studio/?embed=1"></iframe></section>
-<div id="alert" role="alert"></div>
-</div></div>
-<div id="research"><small>RESEARCH / OPEN QUESTIONS</small>
-<a href="#agent">Can a quiet breath cue a camera cut? <span>↗</span></a>
-<a href="#mirror">What changes when two entrances line up? <span>↗</span></a>
-<a href="#critic">Where does a lighting change look like a cut? <span>↗</span></a></div>
-<footer><div>Syzzling · <a href="https://www.youtube.com/watch?v=zlibg16FagA">Watch Love Options ↗</a><p>Made with <a href="https://github.com/jamesondh/chimera-vocal-synth">CHIMERA by Jameson Hodge and contributors</a>.</p></div><nav><a href="https://github.com/syyzzzz/syzzling-studio">Studio</a><a href="https://github.com/syyzzzz/grok-vocal-director">Vocal Director</a><a href="https://github.com/syyzzzz/chimera-vocal-synth">CHIMERA fork</a></nav></footer></main>
-<script src="air.js"></script><script type="module" src="tools.mjs"></script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <link rel="icon" href="data:," /><title>
+    Syzzling Studio — Performance toolbox</title
+  ><meta
+    name="description"
+    content="Compare takes, shape tone, check frames and direct a performance. Browser tools for voices and video."
+  />
+  <link rel="stylesheet" href="site.css" />
+  <header>
+    <a class="logo" href="#">syzzling<span>✳</span> studio</a>
+    <nav>
+      <a href="#mirror">Toolbox</a><a href="#projects">Projects</a
+      ><a href="https://www.youtube.com/channel/UCEUDosKMsRLTXAOWBUviyGg"
+        >YouTube ↗</a
+      ><a href="https://github.com/syyzzzz">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div id="home">
+      <div class="intro">
+        <h1>Voice, image<br />&amp; performance<span>.</span></h1>
+        <p>
+          Syzzling Studio is a collection of covers and browser tools for
+          exploring how a voice sounds, moves and looks on screen.
+        </p>
+      </div>
+      <div class="feature">
+        <video
+          controls
+          playsinline
+          poster="love.jpg"
+          preload="none"
+          src="love.mp4"
+          aria-label="Love Options cover excerpt"
+        ></video>
+        <div>
+          <small>STUDIO SESSION 01　/　12 SEC</small>
+          <h2>Love Options</h2>
+          <p>BESTie · CHIMERA cover by Syzzling</p>
+          <p>
+            Compare two mixes, inspect the performance frame by frame, then
+            rehearse a new interpretation.
+          </p>
+          <button class="primary" id="demo">Open demo →</button>
+          <p role="status" id="loading"></p>
+        </div>
+      </div>
+      <div id="projects">
+        <small>PROJECTS　/　03</small>
+        <div class="gallery">
+          <a href="#mirror"
+            ><svg viewBox="0 0 360 185" aria-hidden="true" id="signal"></svg>
+            <h3>Syzzling Studio ↗</h3>
+            Compare takes, edit tone and inspect frames.</a
+          >
+          <a href="#direct"
+            ><div class="typeart">soft<span>↗</span><br /><i>bright</i></div>
+            <h3>Grok Vocal Director ↗</h3>
+            Turn direction into timed breath and delivery notes.</a
+          >
+          <a href="https://github.com/syyzzzz/chimera-vocal-synth"
+            ><img src="love.jpg" alt="Wireframe singers in the CHIMERA cover" />
+            <h3>CHIMERA fork ↗</h3>
+            Cover workflow using the synth by Jameson Hodge and contributors.</a
+          >
+        </div>
+      </div>
+      <div class="with">
+        <h2>Working with Grok</h2>
+        <p>
+          Ask Grok to <a href="#critic">review a contact sheet</a> or
+          <a href="#agent">direct a performance</a>. Copy a prompt into chat,
+          then paste the reply back to try the edits. You choose what to share.
+        </p>
+      </div>
+    </div>
+    <div id="session" hidden>
+      Love Options　/　<a href="#mirror">Compare</a> →
+      <a href="#lab">Shape</a> → <a href="#critic">Inspect</a> →
+      <a href="#agent">Plan</a> → <a href="#direct">Rehearse</a> →
+      <a href="#stage">Stage</a> → <a href="#score">Mark timing</a>　<a
+        href="./"
+        >End demo ×</a
+      >
+    </div>
+    <div class="workbench" hidden>
+      <aside>
+        <small>TOOLBOX</small>
+        <nav id="switch">
+          <a href="#mirror">Take Mirror</a><a href="#lab">Expression Lab</a
+          ><a href="#critic">Frame Critic</a
+          ><a href="#agent">Performance Agent</a
+          ><a href="#direct">Vocal Director</a
+          ><a href="#stage">Stage Director</a
+          ><a href="#score">Score &amp; Timing</a>
+        </nav>
+        <figure>
+          <canvas id="portrait" aria-label="Singing head"></canvas
+          ><button id="motion">Ⅱ Pause</button>
+        </figure>
+      </aside>
+      <div id="panels">
+        <section id="mirror">
+          <h1>Take Mirror</h1>
+          <p>Two takes. One clock. Switch voices without losing your place.</p>
+          <div class="strip">
+            <small id="sample">TEST SIGNALS · 8 SEC</small
+            ><button id="example">Reset</button>
+          </div>
+          <div id="waves"></div>
+          <div class="line transport">
+            <button class="primary" id="listen">▶ Play A</button
+            ><button id="flip">Switch to B</button
+            ><label><input type="checkbox" id="align" /> Align starts</label
+            ><output id="counter"></output>
+          </div>
+          <div id="metrics"></div>
+          <p id="hint">
+            Click a waveform to seek.
+            <span id="testHint">Test signals are filtered noise.</span>
+          </p>
+          <div class="line">
+            <button id="tolab">Shape selected take →</button
+            ><button id="compare">Export comparison ↓</button>
+          </div>
+        </section>
+        <section id="lab" hidden>
+          <h1>Expression Lab</h1>
+          <p>Shape tone and dynamics. Compare with the original.</p>
+          <label class="file"
+            >Choose audio <input type="file" accept="audio/*" id="toneFile"
+          /></label>
+          <div class="strip">
+            <small id="toneName"></small><button id="flat">Reset</button>
+          </div>
+          <canvas id="toneWave" width="1500" height="275"></canvas>
+          <div class="line">
+            <button id="audition" class="primary">▶ Preview</button
+            ><button id="bypass" aria-pressed="false">Bypass</button
+            ><button id="bounce">Save WAV ↓</button>
+          </div>
+          <div id="knobs"></div>
+          <small id="mixStatus"></small>
+        </section>
+        <section id="critic" hidden>
+          <h1>Frame Critic</h1>
+          <p>Find exposure jumps and large changes between frames.</p>
+          <label class="file"
+            >Choose video or still
+            <input type="file" accept="image/*,video/*" id="visual"
+          /></label>
+          <video id="movie" controls playsinline hidden></video>
+          <div class="strip">
+            <small id="frameInfo"></small
+            ><button id="contact">Contact sheet ↓</button>
+          </div>
+          <div id="frames"></div>
+          <p id="review"></p>
+          <button id="forward">Send frame note to Agent →</button
+          ><small
+            >12 evenly spaced samples per video · relative light levels</small
+          >
+          <details id="critpanel">
+            <summary>Review with Grok ↗</summary>
+            <p>
+              Attach the contact sheet if available, or use the measurements
+              alone.
+            </p>
+            <div class="line">
+              <button id="critcopy">Copy prompt</button
+              ><a href="https://grok.com/" target="_blank" rel="noreferrer"
+                >Open Grok ↗</a
+              >
+            </div>
+            <textarea
+              id="critprompt"
+              readonly
+              rows="3"
+              aria-label="Prompt preview"
+            ></textarea
+            ><textarea
+              id="critreply"
+              rows="3"
+              placeholder="Paste JSON reply"
+              aria-label="Chat reply"
+            ></textarea
+            ><button id="critapply">Apply reply →</button>
+            <p id="critmsg" role="status"></p>
+          </details>
+        </section>
+        <section id="agent" hidden>
+          <h1>Performance Agent</h1>
+          <p>Turn a brief into a rehearsal sheet, stage cues and subtitles.</p>
+          <label
+            >Brief<textarea id="direction" rows="3">
+Start softly, build to a bright peak and end with a close-up.</textarea>
+          </label>
+          <div class="line">
+            <label
+              >Seconds
+              <input
+                id="length"
+                type="number"
+                value="30"
+                min="4"
+                max="7200" /></label
+            ><select aria-label="Timing source" id="timing">
+              <option value="">Fixed timing</option>
+              <option value="0">Use gaps in take A</option>
+              <option value="1">Use gaps in take B</option></select
+            ><button id="build" class="primary">Build plan →</button>
+          </div>
+          <p id="reason"></p>
+          <div id="runlist"></div>
+          <div class="line">
+            <button id="toVoice">Rehearse →</button
+            ><button id="toStage">Stage →</button
+            ><button id="package">Download ZIP ↓</button>
+          </div>
+          <details>
+            <summary>Local rules</summary>
+            Looks for English words such as soft, bold, airy, build, fade,
+            early, late and wide. Uses quiet spots near phrase boundaries when a
+            take is selected. No model call.
+          </details>
+          <details id="perfpanel">
+            <summary>Review with Grok ↗</summary>
+            <p>
+              Build a plan first. Grok can revise delivery and shots while
+              keeping your timing.
+            </p>
+            <div class="line">
+              <button id="perfcopy">Copy prompt</button
+              ><a href="https://grok.com/" target="_blank" rel="noreferrer"
+                >Open Grok ↗</a
+              >
+            </div>
+            <textarea
+              id="perfprompt"
+              readonly
+              rows="3"
+              aria-label="Prompt preview"
+            ></textarea
+            ><textarea
+              id="perfreply"
+              rows="3"
+              placeholder="Paste JSON reply"
+              aria-label="Chat reply"
+            ></textarea
+            ><button id="perfapply">Apply reply →</button>
+            <p id="perfmsg" role="status"></p>
+          </details>
+        </section>
+        <section id="direct" hidden>
+          <h1>Vocal Director</h1>
+          <p>Rehearse delivery, energy and breaths.</p>
+          <div class="desk">
+            <div id="take">
+              <div class="line">
+                <small id="source">EXAMPLE</small
+                ><button id="reset">Reset</button>
+              </div>
+              <div id="current" aria-live="polite"></div>
+              <div id="bars" aria-label="Phrase energy"></div>
+              <input
+                type="range"
+                id="seek"
+                min="0"
+                max="30"
+                value="0"
+                step="0.01"
+                aria-label="Rehearsal time"
+              />
+              <div class="line">
+                <button id="play">▶ Rehearse</button
+                ><output id="time">0.0 / 30s</output>
+              </div>
+              <label id="attach"
+                >+ Add local audio<input
+                  id="audio"
+                  type="file"
+                  accept="audio/*" /></label
+              ><audio id="sound"></audio>
+              <small id="audioStatus">Silent until you add audio.</small>
+            </div>
+            <div id="chat">
+              <div class="line"><b>From a brief</b><small>OPTIONAL</small></div>
+              <label
+                >Direction<textarea id="brief" maxlength="800" rows="3">
+Start intimate, brighten halfway through, then soften the last phrase.</textarea>
+              </label>
+              <label
+                >Duration in seconds
+                <input
+                  type="number"
+                  min="2"
+                  max="7200"
+                  step="any"
+                  id="seconds"
+                  value="30"
+              /></label>
+              <div class="line">
+                <button id="copy">1 &nbsp; Copy prompt</button
+                ><a
+                  href="https://grok.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >2 &nbsp; Open Grok ↗</a
+                >
+              </div>
+              <details id="manual">
+                <summary>Review the prompt</summary>
+                <textarea
+                  id="prompt"
+                  rows="5"
+                  readonly
+                  aria-label="Prompt to copy"
+                ></textarea>
+              </details>
+              <p>Paste the prompt in chat. Bring the JSON reply back here.</p>
+              <label
+                >Grok reply<textarea
+                  id="reply"
+                  rows="3"
+                  placeholder="Paste the JSON here"
+                ></textarea>
+              </label>
+              <button id="apply">3 &nbsp; Load direction</button>
+              <label class="import"
+                >or import JSON
+                <input type="file" id="import" accept=".json,application/json"
+              /></label>
+            </div>
+          </div>
+          <div id="status" role="status"></div>
+          <div class="line">
+            <h3>Phrase sheet</h3>
+            <div class="line">
+              <button id="json">Save JSON ↓</button
+              ><button id="srt">Save subtitles ↓</button>
+            </div>
+          </div>
+          <p>Energy 1–5 · Rehearsal notes only.</p>
+          <div id="sheet"></div>
+        </section>
+        <section id="stage" hidden>
+          <h1>Stage Director</h1>
+          <iframe
+            title="Stage Director"
+            data-url="/syzzling-studio/cues.html?embed=1"
+          ></iframe>
+        </section>
+        <section id="score" hidden>
+          <h1>Score &amp; Timing</h1>
+          <iframe
+            title="Score and timing"
+            data-url="/syzzling-studio/?embed=1"
+          ></iframe>
+        </section>
+        <div id="alert" role="alert"></div>
+      </div>
+    </div>
+    <div id="research">
+      <small>RESEARCH / OPEN QUESTIONS</small>
+      <a href="#agent">Can a quiet breath cue a camera cut? <span>↗</span></a>
+      <a href="#mirror"
+        >What changes when two entrances line up? <span>↗</span></a
+      >
+      <a href="#critic"
+        >Where does a lighting change look like a cut? <span>↗</span></a
+      >
+    </div>
+    <footer>
+      <div>
+        Syzzling ·
+        <a href="https://www.youtube.com/watch?v=zlibg16FagA"
+          >Watch Love Options ↗</a
+        >
+        <p>
+          Made with
+          <a href="https://github.com/jamesondh/chimera-vocal-synth"
+            >CHIMERA by Jameson Hodge and contributors</a
+          >.
+        </p>
+      </div>
+      <nav>
+        <a href="https://github.com/syyzzzz/syzzling-studio">Studio</a
+        ><a href="https://github.com/syyzzzz/grok-vocal-director"
+          >Vocal Director</a
+        ><a href="https://github.com/syyzzzz/chimera-vocal-synth"
+          >CHIMERA fork</a
+        >
+      </nav>
+    </footer>
+  </main>
+  <script src="air.js"></script>
+  <script type="module" src="tools.mjs"></script>
+</html>

@@ -1,6 +1,9 @@
 import { stats, difference, analyzePixels, direct, wav } from "./analyze.mjs";
 import { useTake, stopRehearsal } from "./rehearse.mjs";
 import { zipSync, strToU8 } from "./archive.mjs";
+import { validateVocal, subtitles } from "./vocal.mjs";
+let recording,
+  selectedFrame = 0;
 const $ = (id) => document.getElementById(id),
   put = (id, value) => ($(id).textContent = value);
 function save(name, data) {
@@ -290,7 +293,10 @@ function chain(c) {
   const compressor = c.createDynamicsCompressor();
   compressor.threshold.value = -26;
   compressor.knee.value = 10;
-  a.connect(b); if(c===ctx || (!dry && +$("k3").value)) b.connect(compressor).connect(g); else b.connect(g); g.connect(c.destination);
+  a.connect(b);
+  if (c === ctx || (!dry && +$("k3").value)) b.connect(compressor).connect(g);
+  else b.connect(g);
+  g.connect(c.destination);
   const nodes = [a, b, g, compressor];
   if (c === ctx) fx = nodes;
   adjust(nodes);
@@ -364,9 +370,15 @@ function frame(source, time, demo = false) {
   label.textContent = time.toFixed(2) + "s · " + m.flag;
   btn.append(c, label);
   $("frames").append(btn);
-  frames.push({ ...m, c, label });
+  frames.push({ ...m, c, label, time });
+  const n = frames.length - 1;
   btn.onclick = () => {
+    selectedFrame = n;
     if (!movie.hidden) movie.currentTime = time;
+    if (frames[n].note) {
+      put("review", label.textContent + " · " + frames[n].note);
+      return;
+    }
     put(
       "review",
       label.textContent +
@@ -479,6 +491,13 @@ function build() {
       duration.toFixed(2) +
       "s",
   );
+  if (recording) {
+    pending = plan.stage;
+    useTake(plan.voice);
+  }
+  listPlan();
+}
+function listPlan() {
   $("runlist").innerHTML = plan.voice.phrases
     .map(
       (p, i) =>
@@ -498,7 +517,8 @@ function build() {
 }
 build();
 bind("build", build);
-$("agent").oninput = () => {
+$("agent").oninput = (e) => {
+  if (e.target.closest("#perfpanel")) return;
   put("reason", "Rebuild to apply changes.");
   for (const id of ["toVoice", "toStage", "package"]) $(id).disabled = true;
 };
@@ -534,7 +554,11 @@ window.addEventListener("message", (e) => {
 });
 function route() {
   const active = links.find((a) => a.hash === location.hash) || links[0];
-  if (location.hash === "#research") return;
+  const home = !links.some((a) => a.hash === location.hash);
+  $("home").hidden = !home;
+  document.querySelector(".workbench").hidden = home;
+  $("session").hidden = home || !recording;
+  $("home").querySelector("video").pause();
   stop();
   stopRehearsal();
   movie.pause();
@@ -544,7 +568,7 @@ function route() {
   for (const a of links) {
     const p = $(a.hash.slice(1)),
       f = p.querySelector("iframe");
-    p.hidden = a !== active;
+    p.hidden = home || a !== active;
     a.classList.toggle("active", !p.hidden);
     if (!f) continue;
     if (p.hidden) {
@@ -554,6 +578,12 @@ function route() {
       continue;
     }
     const send = () => {
+      if (p.id === "score" && recording && !f.dataset.demo) {
+        const d = f.contentDocument;
+        d.getElementById("audioTab").click();
+        d.getElementById("file").onchange({ target: { files: [recording] } });
+        f.dataset.demo = "yes";
+      }
       if (p.id === "stage" && pending) {
         f.contentWindow.postMessage(
           { type: "stage-plan", plan: pending },
@@ -571,7 +601,194 @@ function route() {
     } else if (f.dataset.ready) send();
   }
   paint();
-  window.scrollTo(0, 0);
+  if (home && ["#research", "#projects"].includes(location.hash))
+    $(location.hash.slice(1)).scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 route();
+for (let i = 0; i < 90; i++) {
+  const h =
+    6 +
+    150 *
+      Math.abs(Math.sin(i * 0.16) * Math.cos(i * 0.049) * Math.sin(i * 1.31));
+  $("signal").insertAdjacentHTML(
+    "beforeend",
+    '<rect x="' +
+      i * 4 +
+      '" y="' +
+      (185 - h) / 2 +
+      '" width="3" height="' +
+      h +
+      '" />',
+  );
+}
+bind("demo", async () => {
+  $("home").querySelector("video").pause();
+  $("demo").disabled = true;
+  put("loading", "Loading the mix and sampling 12 frames…");
+  try {
+    const clip = new File(
+      [await (await fetch("love.mp4")).blob()],
+      "Love Options.mp4",
+      { type: "video/mp4" },
+    );
+    const a = await new OfflineAudioContext(2, 1, 44100).decodeAudioData(
+      await clip.arrayBuffer(),
+    );
+    const offline = new OfflineAudioContext(
+      a.numberOfChannels,
+      a.length,
+      a.sampleRate,
+    );
+    const s = offline.createBufferSource(),
+      eq = offline.createBiquadFilter();
+    s.buffer = a;
+    eq.type = "highshelf";
+    eq.frequency.value = 3000;
+    eq.gain.value = -8;
+    s.connect(eq).connect(offline.destination);
+    s.start();
+    const b = await offline.startRendering();
+    await $("visual").onchange({ target: { files: [clip] } });
+    if (frames.length !== 12) throw Error("Video sampling failed.");
+    recording = new File([wav(a)], "Love Options.wav", { type: "audio/wav" });
+    tracks = [
+      track(a, "Love Options · original mix"),
+      track(b, "Love Options · softened highs"),
+    ];
+    index = pos = 0;
+    $("align").checked = false;
+    metrics();
+    setTone(tracks[0]);
+    put("testHint", "Same mix · B cuts highs by 8 dB above 3 kHz.");
+    $("example").onclick = () => location.reload();
+    put("example", "End demo");
+    $("direction").value =
+      "Open with a clear entrance, build to a bright peak, then fade to a close-up.";
+    $("timing").value = "0";
+    $("length").value = a.duration;
+    $("length").disabled = true;
+    build();
+    useTake(plan.voice);
+    $("audio").onchange({ target: { files: [recording] } });
+    pending = plan.stage;
+    document.querySelector("#score iframe").removeAttribute("data-demo");
+    put("loading", "");
+    location.hash = "mirror";
+  } catch (e) {
+    put("loading", e.message);
+  } finally {
+    $("demo").disabled = false;
+  }
+});
+bind("forward", () => {
+  $("direction").value +=
+    "\nVisual cue at " +
+    frames[selectedFrame].time.toFixed(2) +
+    "s — " +
+    $("review").textContent;
+  build();
+  location.hash = "agent";
+});
+function promptFor(k) {
+  if (k === "crit")
+    return (
+      'Review these numbered frames. Use the contact sheet if attached. Without it, discuss measurements only. Dark backgrounds may be deliberate. Suggest a concrete edit per frame. Return only JSON like [{"frame":1,"note":"Check highlights"}]. Light and change are 0–255. ' +
+      json(
+        frames.map((f, i) => ({
+          frame: i + 1,
+          seconds: f.time,
+          light: Math.round(f.light),
+          change: Math.round(f.change),
+        })),
+      )
+    );
+  if ($("package").disabled) throw Error("Build the updated plan first.");
+  return (
+    "Direct this brief. Return only a JSON array matching the example, one entry per cue. Keep times exactly. Revise each shot (max 60 characters), note (max 100), energy (1–5 integer), breath (before, after, none), delivery (intimate, clear, airy, bright, firm, soft). No lyrics. Brief " +
+    json(recipe.brief) +
+    "\n" +
+    json(
+      plan.voice.phrases.map((p, i) => ({
+        ...p,
+        shot: plan.stage.sections[i].label,
+      })),
+    )
+  );
+}
+function checked(s, max) {
+  if (
+    typeof s !== "string" ||
+    !s.trim() ||
+    s.length > max ||
+    /[<>\r\n]/.test(s)
+  )
+    throw Error("Check the reply text and length.");
+  return s.trim();
+}
+for (const k of ["crit", "perf"]) {
+  const msg = (m) => put(k + "msg", m);
+  bind(k + "copy", async () => {
+    try {
+      const t = promptFor(k);
+      $(k + "prompt").value = t;
+      try {
+        await navigator.clipboard.writeText(t);
+        msg("Copied. Paste in Grok, then bring the JSON back.");
+      } catch {
+        $(k + "prompt").select();
+        msg("Copy the selected prompt.");
+      }
+    } catch (e) {
+      msg(e.message);
+    }
+  });
+  bind(k + "apply", () => {
+    try {
+      if ($(k + "prompt").value !== promptFor(k))
+        throw Error("Copy the current prompt first.");
+      const rows = JSON.parse(
+        $(k + "reply")
+          .value.trim()
+          .replace(/^```(?:json)?|```$/gi, ""),
+      );
+      if (!Array.isArray(rows) || !rows.length)
+        throw Error("Expected a list of cues.");
+      if (k === "crit") {
+        const notes = rows.map((r) => {
+          if (!Number.isInteger(r.frame) || !frames[r.frame - 1])
+            throw Error("Unknown frame.");
+          return [r.frame - 1, checked(r.note, 300)];
+        });
+        for (const [i, n] of notes) frames[i].note = n;
+        $("frames").children[notes[0][0]].click();
+        msg("Select a reviewed frame to send its note to the Agent.");
+      } else {
+        const base = plan.voice;
+        if (
+          rows.length !== base.phrases.length ||
+          rows.some((r, i) => r.time !== base.phrases[i].time)
+        )
+          throw Error("Keep all original cue times.");
+        const voice = validateVocal({ duration: base.duration, phrases: rows });
+        const sections = rows.map((r) => ({
+          time: r.time,
+          label: checked(r.shot, 60),
+        }));
+        plan = {
+          voice,
+          stage: { ...plan.stage, sections },
+          srt: subtitles(voice),
+        };
+        recipe.direction = "Imported chat reply";
+        listPlan();
+        pending = plan.stage;
+        useTake(voice);
+        msg("Updated both directors. Open Rehearse or Stage above.");
+      }
+    } catch (e) {
+      msg(e.message);
+    }
+  });
+}

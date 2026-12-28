@@ -11,3 +11,11 @@ Can a pause in a vocal take set the timing for a camera cut?
 Files stay in your browser. Vocal Director accepts a manual Grok chat reply. Only share briefs you are comfortable sending.
 
 Serve with `python3 -m http.server 8000 --bind 127.0.0.1`. Mount [the companion project](https://github.com/syyzzzz/syzzling-studio) at /syzzling-studio/ for stage and score. ZIP export uses [fflate 0.8.2](fflate-LICENSE.txt).
+
+## Cover walkthrough
+
+Open the Love Options demo to load the same 12 seconds into all seven tools. B is an EQ comparison using the same mix. The planner uses the mix envelope, so a quiet point may reflect the accompaniment. Score & Timing opens in recording mode. No MIDI is inferred.
+
+Frame Critic can send a selected observation to Performance Agent. Use Copy prompt and paste a chat reply to revise the timed sheet. Review what you share, especially when attaching images. No automatic submission.
+
+The MIT license applies to Studio code. The cover excerpt and still (love.mp4 and love.jpg) are excluded. Love Options by BESTie, CHIMERA cover by Syzzling. CHIMERA by Jameson Hodge and contributors.
