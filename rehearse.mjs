@@ -93,3 +93,5 @@ function save(type){
 $('json').onclick=()=>save('json');$('srt').onclick=()=>save('srt');
 $('reset').onclick=()=>{if($('source').textContent!=='HAND-WRITTEN EXAMPLE'&&!confirm('Replace this take with the example?'))return;render(demo,'HAND-WRITTEN EXAMPLE')};
 render(demo,'HAND-WRITTEN EXAMPLE');
+export function useTake(data){render(validateVocal(data),'LOCAL PLAN')}
+export {stop as stopRehearsal}

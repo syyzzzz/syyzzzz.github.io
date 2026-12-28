@@ -1,7 +1,7 @@
-const c=document.querySelector('canvas'),ctx=c.getContext('2d'),btn=document.getElementById('motion');
+const c=document.getElementById('portrait'),ctx=c.getContext('2d'),btn=document.getElementById('motion');
 c.width=c.height=1350;ctx.scale(2.25,2.25);
 const tau=Math.PI*2;
-let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=1,hover=null;
+let playing=innerWidth>780&&!matchMedia('(prefers-reduced-motion: reduce)').matches,t=1,hover=null;
 function stroke(points,w=1,color='#142015'){
  ctx.beginPath();ctx.lineWidth=w;ctx.strokeStyle=color;
  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()
