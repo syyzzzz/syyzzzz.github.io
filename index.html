@@ -1,18 +1,42 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Syzzling — Virtual stage experiments</title><meta name="description" content="K-pop covers made with Jameson Hodge’s CHIMERA, plus experiments with Grok and stage direction.">
+<title>Syzzling Studio — Vocal direction &amp; performance tools</title><meta name="description" content="Build a vocal rehearsal sheet with Grok Chat, time a performance, or prepare a MIDI score. Free browser tools by Syzzling.">
 <link rel="stylesheet" href="site.css">
-<header><a class="logo" href="/">syzzling<span>✳</span></a><nav><a href="#works">Projects</a><a href="/syzzling-studio/">Studio ↗</a><a href="https://github.com/syyzzzz">GitHub ↗</a></nav></header>
-<main><section><div class="copy"><small>SYZZLING &nbsp; / &nbsp; SOLO PROJECT</small><h1>Voices<br>made of<br><i>air.</i></h1><p>I use Jameson Hodge’s open-source CHIMERA synthesizer to make K-pop covers for fun. Lately I’ve been exploring how Grok could help direct the final shot.</p><a class="cta" href="/syzzling-studio/">Open Studio <span>↗</span></a></div>
+<header><a class="logo" href="/">syzzling<span>✳</span></a><nav><a href="#direct">Vocal Director</a><a href="#tools">Tools</a><a href="https://github.com/syyzzzz">GitHub ↗</a></nav></header>
+<main><section><div class="copy"><small>VOICE &nbsp; / &nbsp; PERFORMANCE</small><h1>Syzzling<br><i>Studio.</i></h1><p>Plan a vocal take, rehearse over your own audio, or cue the final shot.</p><a class="cta" href="#direct">Direct a take <span>↓</span></a></div>
 <figure><canvas aria-label="An interactive wireframe head singing. Move across the portrait to open the jaw."></canvas><figcaption><span>01 &nbsp; / &nbsp; VOCAL TRACT</span><button id="motion">Ⅱ Pause</button></figcaption></figure></section>
+<div id="direct">
+<small>01 &nbsp; / &nbsp; REHEARSAL</small><h2>Vocal Director</h2>
+<p>Where should the voice open up? Try the example, or turn your own brief into timed notes with Grok Chat. Works with any recording.</p>
+<div class="desk">
+<div id="take">
+<div class="line"><small id="source">HAND-WRITTEN EXAMPLE</small><button id="reset">Reset</button></div>
+<div id="current" aria-live="polite"></div>
+<div id="bars" aria-label="Phrase energy"></div>
+<input type="range" id="seek" min="0" max="30" value="0" step="0.01" aria-label="Rehearsal time">
+<div class="line"><button id="play">▶ Rehearse</button><output id="time">0.0 / 30s</output></div>
+<label id="attach">+ Add local audio<input id="audio" type="file" accept="audio/*"></label><audio id="sound"></audio>
+<small id="audioStatus">Silent until you add audio. Your recording stays on this device.</small>
+</div>
+<div id="chat">
+<div class="line"><b>Use Grok Chat</b><small>NO API KEY</small></div>
+<label>Direction<textarea id="brief" maxlength="800" rows="3">Start intimate, brighten halfway through, then soften the last phrase.</textarea></label>
+<label>Duration in seconds <input type="number" min="2" max="7200" step="any" id="seconds" value="30"></label>
+<div class="line"><button id="copy">1 &nbsp; Copy prompt</button><a href="https://grok.com/" target="_blank" rel="noopener noreferrer">2 &nbsp; Open Grok ↗</a></div>
+<details id="manual"><summary>Review the prompt</summary><textarea id="prompt" rows="5" readonly aria-label="Prompt to copy"></textarea></details>
+<p>Paste into Grok Chat, then bring back the JSON. Only the text you submit goes to Grok. Chat limits apply.</p>
+<label>Grok reply<textarea id="reply" rows="3" placeholder="Paste the JSON here"></textarea></label>
+<button id="apply">3 &nbsp; Load direction</button>
+<label class="import">or import JSON <input type="file" id="import" accept=".json,application/json"></label>
+</div></div>
+<div id="status" role="status"></div>
+<div class="line"><h3>Phrase sheet</h3><div class="line"><button id="json">Save JSON ↓</button><button id="srt">Save subtitles ↓</button></div></div>
+<p>Adjust each cue, then rehearse. Energy is a performance note from 1 to 5. The original audio stays unchanged. Export SRT to see the notes over a video.</p>
+<div id="sheet"></div>
+</div>
+<div id="tools"><small>02 &nbsp; / &nbsp; TOOLBOX</small>
+<a href="/syzzling-studio/cues.html?demo=director"><em>01</em><b>Stage Director</b><p>Mark section changes and choose a closing pose. Try a 30-second stage plan.</p><span>↗</span></a>
+<a href="/syzzling-studio/"><em>02</em><b>Score &amp; timing</b><p>Prepare a MIDI melody for CHIMERA, mark a recording or download the local agent skill.</p><span>↗</span></a>
+<a href="https://github.com/syyzzzz/grok-vocal-director"><em>03</em><b>Grok Vocal Director</b><p>Run the rehearsal tools locally. Validate a Chat reply or use the optional xAI API client.</p><span>↗</span></a>
+<a href="https://github.com/syyzzzz/chimera-vocal-synth"><em>04</em><b>CHIMERA fork</b><p>I use Jameson Hodge’s open-source synthesizer for K-pop covers. This fork contains my performance experiments.</p><span>↗</span></a></div>
 <aside><strong>On YouTube</strong><a href="https://www.youtube.com/watch?v=zlibg16FagA">CHIMERA sings BESTie &nbsp; / &nbsp; Love Options <span>▶</span></a><a href="https://www.youtube.com/channel/UCEUDosKMsRLTXAOWBUviyGg">All videos ↗</a></aside>
-<div id="works"><small>TOOLS &amp; EXPERIMENTS &nbsp; (03)</small>
-<a href="https://github.com/syyzzzz/chimera-vocal-synth"><em>01</em><b>CHIMERA</b><p>Voice synthesis by Jameson Hodge and contributors. I use this fork for layered vocals, Hangul captions and stage poses.</p><span>↗</span></a>
-<a href="/syzzling-studio/"><em>02</em><b>Syzzling Studio</b><p>Turn a MIDI melody into a vocal score. Plan the performance and hand it to a local agent.</p><span>↗</span></a>
-<a href="https://github.com/syyzzzz/grok-vocal-director"><em>03</em><b>Grok Vocal Director</b><p>An experimental Grok API client for stage cues. The offline demo uses a hand-written plan.</p><span>↗</span></a></div>
-<div class="experiment"><small>DIRECTOR’S NOTE &nbsp; / &nbsp; 30 SEC</small>
-<h2>When should the camera cut?</h2>
-<p>“Start solo. Bring everyone in at eight seconds. Give the last four seconds to the final pose.”</p>
-<div class="beats"><span>00<br>Solo</span><span>08<br>Group</span><span>18<br>Center</span><span>26<br>Pose</span></div>
-<p>This hand-written example shows the timing format I want Grok to generate. Next I’d like to test whether a model can spot a mistimed cut by looking at a few frames from a rehearsal.</p>
-<a class="cta" href="/syzzling-studio/cues.html?demo=director">Try the example <span>↗</span></a></div></main>
-<footer>© Syzzling <a href="https://github.com/syyzzzz">GitHub ↗</a></footer><script src="air.js"></script></html>
+</main><footer>© Syzzling <a href="https://github.com/syyzzzz/syzzling-studio">Studio source ↗</a></footer><script src="air.js"></script><script type="module" src="rehearse.mjs"></script></html>

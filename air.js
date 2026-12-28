@@ -1,4 +1,4 @@
-const c=document.querySelector('canvas'),ctx=c.getContext('2d'),btn=document.querySelector('button');
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),btn=document.getElementById('motion');
 c.width=c.height=1350;ctx.scale(2.25,2.25);
 const tau=Math.PI*2;
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=1,hover=null;
