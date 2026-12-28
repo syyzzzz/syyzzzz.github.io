@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syzzling — Virtual stage experiments</title><meta name="description" content="K-pop covers made with Jameson Hodge’s CHIMERA, plus experiments with Grok and stage direction.">
+<link rel="stylesheet" href="site.css">
+<header><a class="logo" href="/">syzzling<span>✳</span></a><nav><a href="#works">Projects</a><a href="/syzzling-studio/">Studio ↗</a><a href="https://github.com/syyzzzz">GitHub ↗</a></nav></header>
+<main><section><div class="copy"><small>SYZZLING &nbsp; / &nbsp; SOLO PROJECT</small><h1>Voices<br>made of<br><i>air.</i></h1><p>I use Jameson Hodge’s open-source CHIMERA synthesizer to make K-pop covers for fun. Lately I’ve been exploring how Grok could help direct the final shot.</p><a class="cta" href="/syzzling-studio/">Open Studio <span>↗</span></a></div>
+<figure><canvas aria-label="An interactive wireframe head singing. Move across the portrait to open the jaw."></canvas><figcaption><span>01 &nbsp; / &nbsp; VOCAL TRACT</span><button id="motion">Ⅱ Pause</button></figcaption></figure></section>
+<aside><strong>On YouTube</strong><a href="https://www.youtube.com/watch?v=zlibg16FagA">CHIMERA sings BESTie &nbsp; / &nbsp; Love Options <span>▶</span></a><a href="https://www.youtube.com/channel/UCEUDosKMsRLTXAOWBUviyGg">All videos ↗</a></aside>
+<div id="works"><small>TOOLS &amp; EXPERIMENTS &nbsp; (03)</small>
+<a href="https://github.com/syyzzzz/chimera-vocal-synth"><em>01</em><b>CHIMERA</b><p>Voice synthesis by Jameson Hodge and contributors. I use this fork for layered vocals, Hangul captions and stage poses.</p><span>↗</span></a>
+<a href="/syzzling-studio/"><em>02</em><b>Syzzling Studio</b><p>Turn a MIDI melody into a vocal score. Plan the performance and hand it to a local agent.</p><span>↗</span></a>
+<a href="https://github.com/syyzzzz/grok-vocal-director"><em>03</em><b>Grok Vocal Director</b><p>An experimental Grok API client for stage cues. The offline demo uses a hand-written plan.</p><span>↗</span></a></div>
+<div class="experiment"><small>DIRECTOR’S NOTE &nbsp; / &nbsp; 30 SEC</small>
+<h2>When should the camera cut?</h2>
+<p>“Start solo. Bring everyone in at eight seconds. Give the last four seconds to the final pose.”</p>
+<div class="beats"><span>00<br>Solo</span><span>08<br>Group</span><span>18<br>Center</span><span>26<br>Pose</span></div>
+<p>This hand-written example shows the timing format I want Grok to generate. Next I’d like to test whether a model can spot a mistimed cut by looking at a few frames from a rehearsal.</p>
+<a class="cta" href="/syzzling-studio/cues.html?demo=director">Try the example <span>↗</span></a></div></main>
+<footer>© Syzzling <a href="https://github.com/syyzzzz">GitHub ↗</a></footer><script src="air.js"></script></html>
